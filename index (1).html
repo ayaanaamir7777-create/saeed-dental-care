@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saeed Dental Care | Faisalabad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#404850",
+          "inverse-on-surface": "#ecf1f5",
+          "tertiary-fixed-dim": "#a8cdd5",
+          "surface-bright": "#f5fafe",
+          "on-tertiary-fixed": "#001f24",
+          "primary": "#005d90",
+          "surface-container-lowest": "#ffffff",
+          "surface-dim": "#d5dbde",
+          "on-primary-fixed": "#001d32",
+          "surface-tint": "#006399",
+          "surface-container-highest": "#dee3e7",
+          "surface-container": "#e9eff2",
+          "on-secondary-fixed": "#001f25",
+          "on-primary-fixed-variant": "#004b74",
+          "tertiary-fixed": "#c3e9f1",
+          "on-secondary": "#ffffff",
+          "primary-fixed": "#cde5ff",
+          "on-surface": "#171c1f",
+          "on-error-container": "#93000a",
+          "on-secondary-container": "#006575",
+          "outline": "#707881",
+          "background": "#f5fafe",
+          "surface-container-low": "#eff4f8",
+          "secondary-container": "#69e5ff",
+          "primary-container": "#0077b6",
+          "secondary-fixed-dim": "#58d6f1",
+          "outline-variant": "#bfc7d1",
+          "on-tertiary-fixed-variant": "#284c53",
+          "surface-container-high": "#e3e9ec",
+          "error-container": "#ffdad6",
+          "surface": "#f5fafe",
+          "secondary": "#006878",
+          "on-secondary-fixed-variant": "#004e5b",
+          "on-background": "#171c1f",
+          "tertiary-container": "#53777e",
+          "surface-variant": "#dee3e7",
+          "on-error": "#ffffff",
+          "on-tertiary-container": "#e7fbff",
+          "inverse-surface": "#2b3134",
+          "secondary-fixed": "#a7edff",
+          "primary-fixed-dim": "#94ccff",
+          "inverse-primary": "#94ccff",
+          "on-tertiary": "#ffffff",
+          "on-primary-container": "#f3f7ff",
+          "error": "#ba1a1a",
+          "tertiary": "#3b5e65"
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"
+        },
+        spacing: {
+          gutter: "24px", xs: "4px", xl: "80px", sm: "12px",
+          md: "24px", lg: "48px", "container-max": "1200px", base: "8px"
+        },
+        fontFamily: {
+          "headline-md": ["Montserrat"], "body-md": ["Inter"],
+          "body-lg": ["Inter"], "headline-lg-mobile": ["Montserrat"],
+          "headline-lg": ["Montserrat"], "label-sm": ["Inter"],
+          "label-md": ["Inter"], "display-lg": ["Montserrat"]
+        },
+        fontSize: {
+          "headline-md": ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+          "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+          "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+          "headline-lg-mobile": ["28px", { lineHeight: "1.3", fontWeight: "600" }],
+          "headline-lg": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+          "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+          "label-md": ["14px", { lineHeight: "1.2", letterSpacing: "0.01em", fontWeight: "600" }],
+          "display-lg": ["48px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .glass-panel {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .soft-shadow { box-shadow: 0 4px 20px rgba(0,119,182,0.07); }
+  .float-shadow { box-shadow: 0 10px 30px rgba(0,119,182,0.15); }
+  .text-gradient {
+    background: linear-gradient(135deg,#005d90 0%,#0077b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translate3d(0,40px,0); }
+    to   { opacity:1; transform:translate3d(0,0,0); }
+  }
+  .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity:0; }
+  .delay-100 { animation-delay:100ms; }
+  .delay-200 { animation-delay:200ms; }
+  .scroll-reveal { opacity:0; transform:translateY(30px); transition:all 0.8s cubic-bezier(.5,0,0,1); }
+  .scroll-reveal.active { opacity:1; transform:translateY(0); }
+
+  /* Mobile nav overlay */
+  #mobile-menu { transition: transform .3s ease, opacity .3s ease; }
+  #mobile-menu.hidden-menu { transform:translateY(-10px); opacity:0; pointer-events:none; }
+
+  /* Booking modal */
+  #booking-modal { transition: opacity .3s ease; }
+  #booking-modal.hidden { opacity:0; pointer-events:none; }
+  #booking-modal.visible { opacity:1; pointer-events:all; }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Treatment card */
+  .treatment-card:hover .treatment-icon { transform:scale(1.15); background-color:#0077b6; color:#fff; }
+  .treatment-icon { transition: all .3s ease; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden">
+
+<!-- ===== HEADER ===== -->
+<header id="topnav" class="bg-surface/80 backdrop-blur-md shadow-sm z-50 sticky top-0 transition-shadow duration-300">
+  <div class="flex justify-between items-center max-w-[1200px] mx-auto px-md h-20">
+    <a href="#home" class="font-headline-md text-headline-md text-primary flex items-center gap-3 select-none">
+      <span class="material-symbols-outlined text-3xl" style="font-variation-settings:'FILL' 1;">dentistry</span>
+      Saeed Dental Care
+    </a>
+    <nav class="hidden md:flex gap-md font-body-md text-body-md">
+      <a href="#treatments" class="text-on-surface-variant hover:text-primary transition-colors duration-300">Treatments</a>
+      <a href="#why-us"     class="text-on-surface-variant hover:text-primary transition-colors duration-300">Why Us</a>
+      <a href="#about"      class="text-on-surface-variant hover:text-primary transition-colors duration-300">About</a>
+      <a href="#reviews"    class="text-on-surface-variant hover:text-primary transition-colors duration-300">Reviews</a>
+      <a href="#contact"    class="text-on-surface-variant hover:text-primary transition-colors duration-300">Contact</a>
+    </nav>
+    <a href="https://wa.me/923289662000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" class="hidden md:inline-flex items-center gap-2 bg-[#25D366] text-white font-label-md text-label-md px-md py-sm rounded-full hover:bg-[#1ebe5d] transition-colors duration-300 float-shadow">
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <button onclick="toggleMobileMenu()" class="md:hidden text-primary" aria-label="Menu">
+      <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+    </button>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden-menu md:hidden bg-surface border-t border-surface-variant px-md pb-md">
+    <nav class="flex flex-col gap-3 pt-3">
+      <a href="#treatments" onclick="closeMobileMenu()" class="text-on-surface-variant hover:text-primary py-2 transition-colors">Treatments</a>
+      <a href="#why-us"     onclick="closeMobileMenu()" class="text-on-surface-variant hover:text-primary py-2 transition-colors">Why Us</a>
+      <a href="#about"      onclick="closeMobileMenu()" class="text-on-surface-variant hover:text-primary py-2 transition-colors">About</a>
+      <a href="#reviews"    onclick="closeMobileMenu()" class="text-on-surface-variant hover:text-primary py-2 transition-colors">Reviews</a>
+      <a href="#contact"    onclick="closeMobileMenu()" class="text-on-surface-variant hover:text-primary py-2 transition-colors">Contact</a>
+      <a href="https://wa.me/923289662000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" class="mt-2 w-full bg-[#25D366] text-white font-label-md text-label-md py-sm rounded-full hover:bg-[#1ebe5d] transition-colors float-shadow flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="relative min-h-[85vh] flex items-center pt-10 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80" alt="Modern dental clinic" class="w-full h-full object-cover object-center"/>
+    <div class="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/70 to-transparent"></div>
+  </div>
+  <div class="relative z-10 w-full max-w-[1200px] mx-auto px-md py-xl">
+    <div class="max-w-2xl glass-panel p-lg rounded-xl soft-shadow animate-fade-in-up">
+      <div class="inline-flex items-center gap-2 bg-tertiary-fixed text-on-tertiary-fixed-variant px-sm py-xs rounded-full font-label-sm text-label-sm mb-md">
+        <span class="material-symbols-outlined text-[16px]">verified</span>
+        Top Rated Dental Clinic · Faisalabad
+      </div>
+      <h1 class="font-display-lg text-display-lg text-on-surface mb-md leading-tight">
+        Exceptional Dental<br/>Care in <span class="text-gradient">Faisalabad</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-xl animate-fade-in-up delay-100">
+        Your smile is our priority. Experience painless treatments in a modern, calming environment designed for your comfort and absolute confidence.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-sm animate-fade-in-up delay-200">
+        <a href="https://wa.me/923289662000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" class="bg-[#25D366] text-white font-label-md text-label-md px-lg py-sm rounded-full hover:bg-[#1ebe5d] transition-all duration-300 hover:-translate-y-1 float-shadow flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="#treatments" class="border-2 border-primary-container text-primary-container font-label-md text-label-md px-lg py-sm rounded-full hover:bg-primary-container hover:text-on-primary transition-all duration-300 flex items-center justify-center">
+          Our Treatments
+        </a>
+      </div>
+      <!-- Stats -->
+      <div class="mt-lg pt-md border-t border-surface-variant flex gap-lg">
+        <div>
+          <div class="font-headline-md text-headline-md text-primary counter" data-target="4.9" data-decimals="1">0.0</div>
+          <div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings:'FILL' 1;">star</span>
+            Google Rating
+          </div>
+        </div>
+        <div>
+          <div class="font-headline-md text-headline-md text-primary flex items-center">
+            <span class="counter" data-target="10" data-decimals="0">0</span>k+
+          </div>
+          <div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings:'FILL' 1;">sentiment_satisfied</span>
+            Happy Patients
+          </div>
+        </div>
+        <div>
+          <div class="font-headline-md text-headline-md text-primary flex items-center">
+            <span class="counter" data-target="15" data-decimals="0">0</span>+
+          </div>
+          <div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings:'FILL' 1;">workspace_premium</span>
+            Years Experience
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TREATMENTS ===== -->
+<section id="treatments" class="py-xl bg-surface-container-low">
+  <div class="max-w-[1200px] mx-auto px-md">
+    <div class="text-center max-w-2xl mx-auto mb-xl scroll-reveal">
+      <p class="font-label-md text-label-md text-primary uppercase tracking-widest mb-sm">What We Offer</p>
+      <h2 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile text-on-surface mb-sm">Our Dental Treatments</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant">Comprehensive dental services delivered with precision, care, and the latest technology.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+
+      <!-- Treatment cards -->
+      <div class="treatment-card bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 scroll-reveal delay-100">
+        <div class="treatment-icon w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+          <span class="material-symbols-outlined text-[24px]">healing</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Root Canal Treatment</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Painless, precision endodontic therapy to save your natural tooth and eliminate pain permanently.</p>
+      </div>
+
+      <div class="treatment-card bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 scroll-reveal delay-200">
+        <div class="treatment-icon w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+          <span class="material-symbols-outlined text-[24px]">auto_fix_high</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Teeth Whitening</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Professional-grade whitening treatments to brighten your smile by several shades in a single visit.</p>
+      </div>
+
+      <div class="treatment-card bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 scroll-reveal delay-300">
+        <div class="treatment-icon w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+          <span class="material-symbols-outlined text-[24px]">dentistry</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Dental Implants</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Permanent, natural-looking tooth replacements that restore function and confidence to your smile.</p>
+      </div>
+
+      <div class="treatment-card bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 scroll-reveal delay-100">
+        <div class="treatment-icon w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+          <span class="material-symbols-outlined text-[24px]">sentiment_very_satisfied</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Orthodontics / Braces</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Traditional braces and clear aligners for perfectly aligned teeth at any age.</p>
+      </div>
+
+      <div class="treatment-card bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 scroll-reveal delay-200">
+        <div class="treatment-icon w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+          <span class="material-symbols-outlined text-[24px]">shield</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Scaling & Cleaning</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Deep professional cleaning to remove plaque, tartar and keep gum disease at bay.</p>
+      </div>
+
+      <div class="treatment-card bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 scroll-reveal delay-300">
+        <div class="treatment-icon w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+          <span class="material-symbols-outlined text-[24px]">medical_services</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Tooth Extraction</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Safe, comfortable extractions including wisdom teeth removal with minimal recovery time.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why-us" class="py-xl bg-surface">
+  <div class="max-w-[1200px] mx-auto px-md">
+    <div class="text-center max-w-3xl mx-auto mb-xl scroll-reveal">
+      <p class="font-label-md text-label-md text-primary uppercase tracking-widest mb-sm">Our Promise</p>
+      <h2 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile text-on-surface mb-sm">Why Patients Trust Us</h2>
+      <div class="flex items-center justify-center gap-1 text-tertiary mb-md">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant">Advanced clinical technology meets a serene environment — delivering a dental experience that prioritizes your peace of mind.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 group scroll-reveal delay-100">
+        <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md group-hover:scale-110 group-hover:bg-primary-container group-hover:text-on-primary transition-all duration-300">
+          <span class="material-symbols-outlined text-[24px]">spa</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Painless Treatments</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Our modern techniques and soothing atmosphere ensure your procedures are virtually pain-free and completely stress-free.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 group scroll-reveal delay-200">
+        <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md group-hover:scale-110 group-hover:bg-primary-container group-hover:text-on-primary transition-all duration-300">
+          <span class="material-symbols-outlined text-[24px]">verified_user</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">International Standards</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Strict hygiene protocols and sterile equipment — every aspect of your care is managed to international clinical standards.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 transition-all duration-300 group scroll-reveal delay-300">
+        <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md group-hover:scale-110 group-hover:bg-primary-container group-hover:text-on-primary transition-all duration-300">
+          <span class="material-symbols-outlined text-[24px]">groups</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Expert Team</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Our experienced specialists take time to listen, explain, and ensure you feel confident at every stage of your treatment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT / CLINIC INFO ===== -->
+<section id="about" class="py-xl bg-inverse-surface text-inverse-on-surface relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-1/2 h-full bg-primary opacity-10 rounded-l-full blur-3xl transform translate-x-1/4"></div>
+  <div class="max-w-[1200px] mx-auto px-md relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center scroll-reveal">
+      <div>
+        <p class="font-label-md text-label-md uppercase tracking-widest text-primary-fixed mb-sm">Visit Us</p>
+        <h2 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile mb-md text-surface-bright">Our Clinic in Faisalabad</h2>
+        <p class="font-body-lg text-body-lg text-surface-dim mb-lg">Conveniently located at Hakeema Wala Chowk, our modern facility is designed to provide calm, clinical serenity from the moment you walk in.</p>
+        <div class="space-y-lg">
+          <!-- Location -->
+          <div class="flex items-start gap-md group">
+            <div class="w-12 h-12 rounded-full bg-surface-tint/20 flex items-center justify-center text-inverse-primary shrink-0 group-hover:bg-primary transition-all duration-300">
+              <span class="material-symbols-outlined">location_on</span>
+            </div>
+            <div>
+              <h4 class="font-label-md text-label-md text-surface-bright mb-xs uppercase tracking-wider">Location</h4>
+              <p class="font-body-md text-body-md text-surface-dim">1471/B Hakeema Wala Chowk,<br/>Block B Ghulam Muhammad Abad,<br/>Faisalabad, Punjab, Pakistan</p>
+              <a href="https://maps.app.goo.gl/zDVrX8nqSJLcGGBr6" target="_blank" class="inline-flex items-center gap-1 mt-2 text-primary-fixed font-label-sm text-label-sm hover:underline">
+                Open in Google Maps <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+            </div>
+          </div>
+          <!-- Phone -->
+          <div class="flex items-start gap-md group">
+            <div class="w-12 h-12 rounded-full bg-surface-tint/20 flex items-center justify-center text-inverse-primary shrink-0 group-hover:bg-primary transition-all duration-300">
+              <span class="material-symbols-outlined">call</span>
+            </div>
+            <div>
+              <h4 class="font-label-md text-label-md text-surface-bright mb-xs uppercase tracking-wider">Contact</h4>
+              <a href="tel:+923289662000" class="font-body-md text-body-md text-surface-dim text-xl hover:text-surface-bright transition-colors duration-300 block">
+                +92 328 9662000
+              </a>
+            </div>
+          </div>
+          <!-- Hours -->
+          <div class="flex items-start gap-md group">
+            <div class="w-12 h-12 rounded-full bg-surface-tint/20 flex items-center justify-center text-inverse-primary shrink-0 group-hover:bg-primary transition-all duration-300">
+              <span class="material-symbols-outlined">schedule</span>
+            </div>
+            <div>
+              <h4 class="font-label-md text-label-md text-surface-bright mb-xs uppercase tracking-wider">Hours</h4>
+              <p class="font-body-md text-body-md text-surface-dim">
+                Mon – Sat: &nbsp;1:00 PM – 10:30 PM<br/>
+                Sunday: &nbsp;&nbsp;&nbsp;&nbsp;4:00 PM – 10:30 PM
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Clinic image -->
+      <div class="relative h-full min-h-[420px] rounded-xl overflow-hidden border border-surface-variant/20 shadow-2xl group">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80" alt="Modern dental clinic interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <!-- Badge -->
+        <div class="absolute bottom-4 left-4 glass-panel px-md py-sm rounded-xl flex items-center gap-2">
+          <div class="flex gap-0.5">
+            <span class="material-symbols-outlined text-[16px] text-yellow-400" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px] text-yellow-400" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px] text-yellow-400" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px] text-yellow-400" style="font-variation-settings:'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px] text-yellow-400" style="font-variation-settings:'FILL' 1;">star</span>
+          </div>
+          <span class="font-label-md text-label-md text-on-surface">4.9 on Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews" class="py-xl bg-surface">
+  <div class="max-w-[1200px] mx-auto px-md">
+    <div class="text-center mb-xl scroll-reveal">
+      <p class="font-label-md text-label-md text-primary uppercase tracking-widest mb-sm">Testimonials</p>
+      <h2 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile text-on-surface mb-sm">Real Patient Experiences</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Don't just take our word for it — hear from patients who've trusted us with their smiles.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 scroll-reveal delay-100 flex flex-col">
+        <div class="flex items-center gap-1 text-yellow-400 mb-sm">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <blockquote class="font-body-md text-body-md text-on-surface italic mb-md flex-1">
+          "One of the best dentists in Faisalabad. The clinic is incredibly clean and the staff made me feel completely at ease. Highly recommend for any dental work."
+        </blockquote>
+        <div class="flex items-center gap-sm mt-auto">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md">A</div>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface">Ahmad R.</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Verified Patient · Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 scroll-reveal delay-200 flex flex-col">
+        <div class="flex items-center gap-1 text-yellow-400 mb-sm">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <blockquote class="font-body-md text-body-md text-on-surface italic mb-md flex-1">
+          "I was nervous about my root canal, but the process was surprisingly painless. The environment is so calming — it really helps with the anxiety. Will definitely return."
+        </blockquote>
+        <div class="flex items-center gap-sm mt-auto">
+          <div class="w-10 h-10 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-md text-label-md">S</div>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface">Sara K.</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Verified Patient · Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 scroll-reveal delay-300 flex flex-col">
+        <div class="flex items-center gap-1 text-yellow-400 mb-sm">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star_half</span>
+        </div>
+        <blockquote class="font-body-md text-body-md text-on-surface italic mb-md flex-1">
+          "Very professional and hygienic setup. They explained every part of the treatment clearly. The clinic feels like a premium healthcare facility. Highly recommended."
+        </blockquote>
+        <div class="flex items-center gap-sm mt-auto">
+          <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md">M</div>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface">Muhammad U.</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Verified Patient · Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 scroll-reveal delay-100 flex flex-col">
+        <div class="flex items-center gap-1 text-yellow-400 mb-sm">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <blockquote class="font-body-md text-body-md text-on-surface italic mb-md flex-1">
+          "Excellent experience from start to finish. The doctor was very knowledgeable and the treatment was quick. Best dental clinic in Faisalabad without doubt."
+        </blockquote>
+        <div class="flex items-center gap-sm mt-auto">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md">F</div>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface">Fatima Z.</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Verified Patient · Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] hover:-translate-y-2 hover:shadow-lg transition-all duration-300 scroll-reveal delay-200 flex flex-col">
+        <div class="flex items-center gap-1 text-yellow-400 mb-sm">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">star</span>
+        </div>
+        <blockquote class="font-body-md text-body-md text-on-surface italic mb-md flex-1">
+          "Got scaling done here — absolutely spotless technique. The staff is warm and welcoming. I felt zero pain throughout the procedure. 10/10 would recommend."
+        </blockquote>
+        <div class="flex items-center gap-sm mt-auto">
+          <div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-label-md text-label-md">U</div>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface">Usman T.</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Verified Patient · Google</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Review Card -->
+      <div class="bg-primary-container p-lg rounded-xl float-shadow border border-primary/20 flex flex-col items-center justify-center text-center scroll-reveal delay-300 hover:-translate-y-2 transition-all duration-300">
+        <span class="material-symbols-outlined text-[40px] text-on-primary mb-md" style="font-variation-settings:'FILL' 1;">rate_review</span>
+        <h3 class="font-headline-md text-headline-md text-on-primary mb-sm">Visited Us?</h3>
+        <p class="font-body-md text-body-md text-on-primary/80 mb-md">Share your experience and help others find great dental care.</p>
+        <a href="https://maps.app.goo.gl/zDVrX8nqSJLcGGBr6" target="_blank" class="inline-flex items-center gap-2 bg-surface text-primary font-label-md text-label-md px-md py-sm rounded-full hover:bg-primary-fixed transition-colors">
+          Leave a Review
+          <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAP / CONTACT ===== -->
+<section id="contact" class="py-xl bg-surface-container-low">
+  <div class="max-w-[1200px] mx-auto px-md">
+    <div class="text-center mb-xl scroll-reveal">
+      <p class="font-label-md text-label-md text-primary uppercase tracking-widest mb-sm">Find Us</p>
+      <h2 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile text-on-surface mb-sm">Get in Touch</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">We're easy to find. Come visit us or book your appointment today.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-md scroll-reveal">
+      <!-- Contact details -->
+      <div class="lg:col-span-2 bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-[#E1EBF5] flex flex-col gap-lg">
+        <div>
+          <h3 class="font-headline-md text-headline-md text-on-surface mb-md">Contact Information</h3>
+          <div class="space-y-md">
+            <a href="tel:+923289662000" class="flex items-center gap-md group">
+              <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed group-hover:bg-primary-container group-hover:text-on-primary transition-all duration-300">
+                <span class="material-symbols-outlined text-[20px]">call</span>
+              </div>
+              <div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant">Phone</div>
+                <div class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">+92 328 9662000</div>
+              </div>
+            </a>
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+                <span class="material-symbols-outlined text-[20px]">location_on</span>
+              </div>
+              <div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant">Address</div>
+                <div class="font-body-md text-body-md text-on-surface">1471/B Hakeema Wala Chowk,<br/>Block B Ghulam Muhammad Abad,<br/>Faisalabad</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-md">
+              <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+                <span class="material-symbols-outlined text-[20px]">schedule</span>
+              </div>
+              <div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant">Hours</div>
+                <div class="font-body-md text-body-md text-on-surface">Mon–Sat: 1:00 PM – 10:30 PM<br/>Sunday: 4:00 PM – 10:30 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/923289662000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" class="w-full bg-[#25D366] text-white font-label-md text-label-md py-sm rounded-full hover:bg-[#1ebe5d] transition-colors float-shadow flex items-center justify-center gap-2 mt-auto">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <!-- Embedded map -->
+      <div class="lg:col-span-3 rounded-xl overflow-hidden border border-[#E1EBF5] soft-shadow min-h-[350px]">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.0!2d73.0488985!3d31.435208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3922439014eac505%3A0xf1a8ca006e8d38f9!2sSaeed%20Dental%20Care!5e0!3m2!1sen!2spk!4v1700000000000!5m2!1sen!2spk"
+          width="100%" height="100%" style="border:0;min-height:350px;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Saeed Dental Care Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-surface-container-low border-t border-surface-variant py-xl">
+  <div class="max-w-[1200px] mx-auto px-md">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-xl mb-lg">
+      <div class="md:col-span-2">
+        <div class="font-headline-md text-headline-md text-primary mb-sm flex items-center gap-sm">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">dentistry</span>
+          Saeed Dental Care
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-md max-w-sm">
+          Delivering clinical serenity and advanced dental care in Faisalabad. Your smile, our commitment.
+        </p>
+        <div class="flex gap-sm mt-md">
+          <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="tel:+923289662000" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:bg-[#25D366] hover:text-white transition-all duration-300">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-headline-md text-[18px] text-on-surface mb-md">Quick Links</h4>
+        <nav class="flex flex-col gap-sm">
+          <a href="#treatments" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Our Treatments</a>
+          <a href="#why-us"     class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Why Choose Us</a>
+          <a href="#reviews"    class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Patient Reviews</a>
+          <a href="#contact"    class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Contact Us</a>
+        </nav>
+      </div>
+      <div>
+        <h4 class="font-headline-md text-[18px] text-on-surface mb-md">Open Hours</h4>
+        <div class="flex flex-col gap-sm font-body-md text-body-md text-on-surface-variant">
+          <div><span class="font-label-md text-label-md text-on-surface">Mon – Sat</span><br/>1:00 PM – 10:30 PM</div>
+          <div><span class="font-label-md text-label-md text-on-surface">Sunday</span><br/>4:00 PM – 10:30 PM</div>
+        </div>
+        <a href="tel:+923289662000" class="inline-flex items-center gap-2 mt-md text-primary font-label-md text-label-md hover:underline">
+          <span class="material-symbols-outlined text-[18px]">call</span>
+          +92 328 9662000
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-surface-variant pt-md flex flex-col md:flex-row justify-between items-center gap-sm">
+      <p class="font-body-md text-sm text-on-surface-variant">© 2024 Saeed Dental Care. All rights reserved.</p>
+      <p class="font-body-md text-sm text-on-surface-variant">1471/B Hakeema Wala Chowk, Faisalabad</p>
+    </div>
+  </div>
+</footer>
+
+<div class="fixed bottom-0 left-0 w-full p-4 bg-surface/90 backdrop-blur-md border-t border-surface-variant md:hidden z-50">
+  <a href="https://wa.me/923289662000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" class="w-full bg-[#25D366] text-white font-label-md text-label-md py-sm rounded-full float-shadow flex items-center justify-center gap-2 hover:bg-[#1ebe5d] transition-colors">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chat on WhatsApp
+  </a>
+</div>
+
+<!-- ===== WHATSAPP FLOATING BUTTON (desktop) ===== -->
+<a href="https://wa.me/923289662000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank"
+   class="fixed bottom-6 right-6 z-50 hidden md:flex items-center gap-3 bg-[#25D366] text-white font-label-md text-label-md px-md py-sm rounded-full float-shadow hover:bg-[#1ebe5d] hover:-translate-y-1 transition-all duration-300"
+   aria-label="Chat on WhatsApp">
+  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Chat on WhatsApp
+</a>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // ---- Scroll Reveal ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        entry.target.querySelectorAll('.counter').forEach(animateCounter);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+  // ---- Hero counters ----
+  document.querySelectorAll('#home .counter').forEach(animateCounter);
+
+  function animateCounter(el) {
+    if (el.classList.contains('counted')) return;
+    el.classList.add('counted');
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || 0);
+    const steps = 60, duration = 2000;
+    let current = 0;
+    const step = target / steps;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { el.innerText = target.toFixed(decimals); clearInterval(timer); }
+      else { el.innerText = current.toFixed(decimals); }
+    }, Math.floor(duration / steps));
+  }
+
+  // ---- Mobile menu ----
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('menu-icon');
+    menu.classList.toggle('hidden-menu');
+    icon.innerText = menu.classList.contains('hidden-menu') ? 'menu' : 'close';
+  }
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('menu-icon');
+    menu.classList.add('hidden-menu');
+    icon.innerText = 'menu';
+  }
+
+
+
+  // ---- Sticky header shadow ----
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('topnav');
+    nav.style.boxShadow = window.scrollY > 10 ? '0 4px 24px rgba(0,93,144,0.10)' : '';
+  });
+</script>
+</body>
+</html>
